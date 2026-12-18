@@ -8,29 +8,51 @@ Quels pays contribuent le plus aux émissions de CO₂, et comment l'interpréta
 
 Source : [Our World in Data — CO₂ and Greenhouse Gas Emissions](https://ourworldindata.org/datasets/emissions/owid-co2)
 
-Le script télécharge le CSV public d'Our World in Data au lancement. Il sélectionne automatiquement la dernière année disposant de données pour les deux indicateurs :
+Le script télécharge le CSV public d'Our World in Data au lancement. Il sélectionne automatiquement la dernière année disposant de données pour les deux indicateurs.
+
 - `co2` : émissions annuelles totales de CO₂, en millions de tonnes dans le jeu de données.
 - `co2_per_capita` : émissions annuelles de CO₂ par habitant, en tonnes par personne.
 
-Les agrégats géographiques (par exemple continents et monde) sont exclus pour comparer uniquement les pays.
+Les agrégats géographiques (continents, régions et monde) sont exclus grâce au filtrage des codes ISO. Certains territoires restent présents dans le classement par habitant.
 
 ## Méthode et visualisations
 
-Le script produit deux comparaisons des mêmes pays et de la même année :
-1. Le classement par émissions totales.
-2. Le classement par émissions par habitant.
+L'analyse porte sur l'année 2025 et compare deux indicateurs :
 
-Il produit également deux graphiques améliorés, avec des barres horizontales, des unités explicites, un ordre décroissant, des valeurs annotées et une échelle linéaire clairement indiquée.
+1. Les émissions annuelles totales de CO₂.
+2. Les émissions annuelles de CO₂ par habitant.
 
-Les résultats numériques exacts (année retenue, pays et valeurs) sont calculés automatiquement à partir de la version du CSV téléchargée. Ils sont enregistrés dans `resultats_top10.csv` et affichés dans le terminal.
+Pour chaque indicateur, deux graphiques sont produits : une première représentation et une version améliorée.
+
+### 1. Émissions totales de CO₂
+
+![Graphique des émissions totales](emissions_totales_ameliore.png)
+
+La Chine arrive largement en tête avec environ 12 417 millions de tonnes de CO₂, suivie des États-Unis avec environ 5 036 millions de tonnes et de l'Inde avec environ 3 203 millions de tonnes.
+
+Ce classement met en évidence le poids global des grands pays dans les émissions annuelles.
+
+### 2. Émissions de CO₂ par habitant
+
+![Graphique des émissions par habitant](emissions_habitant_ameliore.png)
+
+Le Qatar arrive en tête avec environ 31,5 tonnes de CO₂ par habitant. Il est suivi du Brunei avec 23,2 tonnes et de Bahreïn avec 22,5 tonnes.
+
+Ce classement est très différent du précédent. La Chine et les États-Unis, qui occupent les premières places en émissions totales, ne figurent plus dans ce Top 10.
 
 ## Interprétation
 
-Les deux indicateurs ne répondent pas à la même question. Les émissions totales mettent en évidence le poids global d'un pays dans les rejets annuels. Les émissions par habitant rapportent ces rejets à la population et permettent une comparaison de l'intensité moyenne par personne.
+Les deux indicateurs ne répondent pas à la même question.
 
-Un pays très peuplé peut donc apparaître très haut dans le classement des émissions totales, mais plus bas dans celui des émissions par habitant. À l'inverse, un pays moins peuplé peut avoir un total limité tout en présentant des émissions par personne élevées.
+Les émissions totales mettent en évidence le poids global d'un pays dans les rejets annuels. Elles dépendent notamment de la taille de sa population et de son activité économique.
 
-Il ne faut pas confondre émissions territoriales annuelles et responsabilité historique, ni interpréter une moyenne nationale comme le comportement de chaque habitant.
+Les émissions par habitant rapportent les émissions à la population. Elles permettent donc de comparer les niveaux moyens d'émissions par personne.
+
+Les résultats montrent que le classement change fortement selon l'indicateur choisi. La Chine domine les émissions totales, tandis que le Qatar arrive en première position pour les émissions par habitant.
+
+Cela montre qu'un pays peut être très émetteur au niveau mondial sans avoir les émissions par habitant les plus élevées.
+
+Il ne faut toutefois pas confondre émissions territoriales annuelles et responsabilité historique, ni interpréter une moyenne nationale comme le comportement de chaque habitant.
 
 ## Limites
 
@@ -38,6 +60,7 @@ Il ne faut pas confondre émissions territoriales annuelles et responsabilité h
 - Les émissions territoriales ne comptabilisent pas nécessairement les émissions liées aux biens importés comme si elles avaient été produites dans le pays consommateur.
 - Le classement dépend de l'année et de la disponibilité des données.
 - Les émissions annuelles ne représentent pas les émissions cumulées depuis le début de l'industrialisation.
+- Certains territoires apparaissent dans le classement par habitant et ne sont pas des pays souverains.
 - Les comparaisons ne démontrent pas à elles seules les causes des écarts observés.
 
 ## Règles GoldenViz mobilisées
@@ -63,5 +86,5 @@ Le script télécharge les données et crée automatiquement les quatre images P
 - `analyse_co2.py` : téléchargement, préparation, analyse et graphiques.
 - `requirements.txt` : dépendances Python.
 - `resultats_top10.csv` : tableau de résultats généré après exécution.
-- `emissions_totales_brut.png` et `emissions_habitant_brut.png` : deux premières visualisations.
+- `emissions_totales_brut.png` et `emissions_habitant_brut.png` : premières visualisations.
 - `emissions_totales_ameliore.png` et `emissions_habitant_ameliore.png` : versions améliorées.
