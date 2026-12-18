@@ -22,7 +22,8 @@ def main():
     # Les codes ISO à 3 lettres permettent d'écarter les agrégats OWID
     # dont les codes commencent généralement par OWID_.
     data["iso_code"] = data["iso_code"].astype("string").str.strip()
-    data = data[data["iso_code"].str.fullmatch(r"[A-Z]{3}", na=False)]
+    data["iso_code"] = data["iso_code"].fillna("")
+data = data[data["iso_code"].str.fullmatch(r"[A-Z]{3}")]
 
     data["year"] = pd.to_numeric(data["year"], errors="coerce")
     data["co2"] = pd.to_numeric(data["co2"], errors="coerce")
